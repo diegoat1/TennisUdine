@@ -1,0 +1,2 @@
+"""TennisUdine FastAPI application package."""
+

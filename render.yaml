@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: tennis-udine-api
+    env: docker
+    plan: free
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: JWT_REFRESH_SECRET_KEY
+        sync: false
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: REFRESH_TOKEN_EXPIRE_MINUTES
+        value: "10080"
+      - key: RATING_ALGORITHM
+        value: "elo"
+      - key: GLICKO_DEFAULT_RATING_DEVIATION
+        value: "350"
+      - key: GLICKO_DEFAULT_VOLATILITY
+        value: "0.06"
+      - key: GLICKO_TAU
+        value: "0.5"
+      - key: GLICKO_MIN_RATING_DEVIATION
+        value: "30"
